@@ -178,6 +178,13 @@ Echo endpoint - returns posted data as JSON.
 
 **Request:**
 ```http
+POST /api/echo HTTP/1.1
+Content-Type: text/plain
+Content-Length: 13
+
+Hello Server!
+```
+
 **Response:**
 ```json
 {"echo":"Hello Server!"}
@@ -207,13 +214,6 @@ Thread Pool:
 ├── task_available    → Semaphore (signals when task ready)
 ├── task_complete     → Semaphore (signals when task done)
 └── rb_mutex          → Round-robin counter protection
-
-Statistics:
-└── stats_mutex       → Protects connection/request counters
-```
-
-### Request Processing Flow
-```
 1. Accept client connection
 2. Receive HTTP request into buffer
 3. Add client_task to thread pool queue
