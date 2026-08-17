@@ -142,6 +142,13 @@ make test-stress
 ./http_client -m POST -p /api/echo -d "Test data"
 
 # Health check
+./http_client -m GET -p /api/health
+
+# Show help
+./http_client -h
+```
+
+---
 
 ## 📋 API Endpoints
 
@@ -171,13 +178,6 @@ Echo endpoint - returns posted data as JSON.
 
 **Request:**
 ```http
-POST /api/echo HTTP/1.1
-Content-Type: text/plain
-Content-Length: 13
-
-Hello Server!
-```
-
 **Response:**
 ```json
 {"echo":"Hello Server!"}
