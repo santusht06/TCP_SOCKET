@@ -286,6 +286,13 @@ Edit `http_server.c` to customize:
 #define SERVER_PORT 8080            // Server port
 #define MAX_THREADS 10              // Worker thread count
 #define QUEUE_SIZE 100              // Task queue capacity
+#define MAX_CONNECTIONS 100         // Max listen backlog
+#define BUFFER_SIZE 8192            // Request buffer size
+```
+
+---
+
+## 🐛 Debugging
 
 ### View Active Threads
 ```bash
@@ -315,13 +322,6 @@ Active Threads: 2
 
 ---
 
-## ✅ Verified Features
-
-- ✅ **Concurrent handling**: 100+ simultaneous connections
-- ✅ **Thread safety**: Zero race conditions with proper mutex/semaphore usage
-- ✅ **HTTP compliance**: RFC 7230-7235 compliant request parsing
-- ✅ **Load balancing**: Round-robin distribution across workers
-- ✅ **Error handling**: Proper HTTP error responses (400, 404, 500)
 - ✅ **Graceful shutdown**: Handles SIGINT properly
 - ✅ **Memory safety**: No memory leaks or buffer overflows
 
