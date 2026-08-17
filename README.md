@@ -75,6 +75,13 @@ brew install gcc make
 sudo apt-get install build-essential gcc make
 ```
 
+### Usage
+To use the HTTP client, run the following command:
+```bash
+./http_client -m GET -p /
+```
+This will send a GET request to the root endpoint.
+
 ---
 
 ## 🚀 Building & Running
@@ -99,13 +106,6 @@ make test-root
 make test-health
 
 # Test POST endpoint with data
-make test-echo
-
-# Test 404 error
-make test-notfound
-```
-
----
 
 ## 🧪 Testing & Performance
 
