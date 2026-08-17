@@ -106,6 +106,13 @@ make test-root
 make test-health
 
 # Test POST endpoint with data
+make test-echo
+
+# Test 404 error
+make test-notfound
+```
+
+---
 
 ## 🧪 Testing & Performance
 
@@ -135,13 +142,6 @@ make test-stress
 ./http_client -m POST -p /api/echo -d "Test data"
 
 # Health check
-./http_client -m GET -p /api/health
-
-# Show help
-./http_client -h
-```
-
----
 
 ## 📋 API Endpoints
 
