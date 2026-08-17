@@ -250,6 +250,13 @@ Statistics:
 
 ### Synchronization
 - **Mutex locks**: Protect shared state (queue, statistics)
+- **Semaphores**: Event signaling between threads
+- **Atomic operations**: For counter updates
+- **No deadlocks**: Single-lock pattern for queues
+
+### Performance Optimizations
+- ✅ Thread pool prevents thread creation overhead
+- ✅ Connection timeout (5 sec) prevents hanging clients
 - ✅ Keep-alive support for connection reuse
 - ✅ Round-robin balancing for fair distribution
 - ✅ Minimal context switching with bounded queue
@@ -279,13 +286,6 @@ Edit `http_server.c` to customize:
 #define SERVER_PORT 8080            // Server port
 #define MAX_THREADS 10              // Worker thread count
 #define QUEUE_SIZE 100              // Task queue capacity
-#define MAX_CONNECTIONS 100         // Max listen backlog
-#define BUFFER_SIZE 8192            // Request buffer size
-```
-
----
-
-## 🐛 Debugging
 
 ### View Active Threads
 ```bash
