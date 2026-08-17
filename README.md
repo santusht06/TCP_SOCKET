@@ -214,6 +214,13 @@ Thread Pool:
 ├── task_available    → Semaphore (signals when task ready)
 ├── task_complete     → Semaphore (signals when task done)
 └── rb_mutex          → Round-robin counter protection
+
+Statistics:
+└── stats_mutex       → Protects connection/request counters
+```
+
+### Request Processing Flow
+```
 1. Accept client connection
 2. Receive HTTP request into buffer
 3. Add client_task to thread pool queue
@@ -243,13 +250,6 @@ Thread Pool:
 
 ### Synchronization
 - **Mutex locks**: Protect shared state (queue, statistics)
-- **Semaphores**: Event signaling between threads
-- **Atomic operations**: For counter updates
-- **No deadlocks**: Single-lock pattern for queues
-
-### Performance Optimizations
-- ✅ Thread pool prevents thread creation overhead
-- ✅ Connection timeout (5 sec) prevents hanging clients
 - ✅ Keep-alive support for connection reuse
 - ✅ Round-robin balancing for fair distribution
 - ✅ Minimal context switching with bounded queue
