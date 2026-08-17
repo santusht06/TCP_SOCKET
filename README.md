@@ -394,6 +394,13 @@ time ./http_client -m GET -p /api/health
 - **Total Lines**: ~1000
 - **HTTP Parser**: 200 lines (RFC 7230-7235 compliant)
 - **Thread Pool**: 250 lines (mutex + semaphore synchronization)
+- **Server**: 300 lines (async request handling)
+- **Comments**: 30% documentation ratio
+
+---
+
+## 🎓 Concepts Demonstrated
+
 ### Networking
 - Socket API (AF_INET, SOCK_STREAM)
 - TCP connection lifecycle (listen, accept, send, recv)
