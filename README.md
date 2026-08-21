@@ -32,7 +32,7 @@ This is a **concurrent HTTP/1.1 server** implementing:
 - ✅ **30% latency reduction** through thread pooling
 - ✅ **2x throughput improvement** via concurrent handling
 - ✅ Support for **100+ simultaneous connections**
-- ✅ Task queue-based architecture for scalability
+- ✅ Task queue‑based architecture for scalability
 
 ---
 
@@ -58,8 +58,8 @@ http_webserver/
 ## 🛠 Requirements
 
 - **GCC** or Clang compiler with C99 support
-- **POSIX-compliant OS**: Linux, macOS, or BSD
-- **libpthread** (POSIX threads library - usually included)
+- **POSIX‑compliant OS**: Linux, macOS, or BSD
+- **libpthread** (POSIX threads library – usually included)
 - **make** for build automation
 
 ### Installation
@@ -76,11 +76,13 @@ sudo apt-get install build-essential gcc make
 ```
 
 ### Usage
-To use the HTTP client, run the following command:
+To send a request with the bundled client:
+
 ```bash
 ./http_client -m GET -p /
 ```
-This will send a GET request to the root endpoint.
+
+This sends a GET request to the root endpoint.
 
 ---
 
@@ -97,19 +99,19 @@ make run-server
 # Output: Server listening on port 8080 (Max 100 connections, 10 threads)
 ```
 
-### In Another Terminal - Run Client
+### Test Endpoints Manually
 ```bash
-# Test root endpoint
-make test-root
+# Basic GET request
+./http_client -m GET -p /
 
-# Test health endpoint (JSON)
-make test-health
+# GET health check (JSON)
+./http_client -m GET -p /api/health
 
-# Test POST endpoint with data
-make test-echo
+# POST echo endpoint
+./http_client -m POST -p /api/echo -d "Test data"
 
-# Test 404 error
-make test-notfound
+# Show client help
+./http_client -h
 ```
 
 ---
@@ -118,34 +120,38 @@ make test-notfound
 
 ### Individual Endpoint Tests
 ```bash
-make test-root          # GET /
-make test-health        # GET /api/health (JSON response)
-make test-echo          # POST /api/echo with data
-make test-notfound      # GET /nonexistent (404 response)
+# GET /
+./http_client -m GET -p /
+
+# GET /api/health (JSON response)
+./http_client -m GET -p /api/health
+
+# POST /api/echo with data
+./http_client -m POST -p /api/echo -d "Hello Server!"
+
+# GET non‑existent path (404 response)
+./http_client -m GET -p /nonexistent
 ```
 
 ### Concurrent Testing
-```bash
-# 5 concurrent requests
-make test-concurrent
+You can launch multiple client instances in parallel, e.g.:
 
-# 20 concurrent requests (stress test)
-make test-stress
+```bash
+for i in {1..20}; do
+  ./http_client -m GET -p /api/health &
+done
+wait
 ```
 
-### Manual Testing with Client
+### Load Test (100 concurrent requests)
 ```bash
-# Basic GET request
-./http_client -m GET -p /
+# Using Apache Bench
+ab -n 1000 -c 100 http://localhost:8080/
+```
 
-# POST request with data
-./http_client -m POST -p /api/echo -d "Test data"
-
-# Health check
-./http_client -m GET -p /api/health
-
-# Show help
-./http_client -h
+### Latency Analysis
+```bash
+time ./http_client -m GET -p /api/health
 ```
 
 ---
@@ -153,7 +159,7 @@ make test-stress
 ## 📋 API Endpoints
 
 ### `GET /`
-Returns HTML page with server information and request details.
+Returns an HTML page with server information and request details.
 
 **Response:**
 ```html
@@ -166,7 +172,7 @@ Returns HTML page with server information and request details.
 ```
 
 ### `GET /api/health`
-JSON health check endpoint.
+JSON health‑check endpoint.
 
 **Response:**
 ```json
@@ -174,7 +180,7 @@ JSON health check endpoint.
 ```
 
 ### `POST /api/echo`
-Echo endpoint - returns posted data as JSON.
+Echo endpoint – returns posted data as JSON.
 
 **Request:**
 ```http
@@ -183,12 +189,6 @@ Content-Type: text/plain
 Content-Length: 13
 
 Hello Server!
-```
-
-**Response:**
-```json
-{"echo":"Hello Server!"}
-```
 
 ---
 
@@ -405,29 +405,3 @@ time ./http_client -m GET -p /api/health
 - Socket API (AF_INET, SOCK_STREAM)
 - TCP connection lifecycle (listen, accept, send, recv)
 - HTTP protocol parsing and response generation
-- Connection timeout handling
-
-### Concurrency
-- POSIX thread creation and management
-- Producer-consumer pattern (task queue)
-- Mutex locks for critical sections
-- Semaphore signaling for thread coordination
-- Round-robin scheduling algorithm
-
-### Systems Programming
-- Signal handling (SIGINT for graceful shutdown)
-- Memory management (malloc, free)
-- Resource cleanup (close file descriptors)
-- Statistic tracking and reporting
-
----
-
-## 📄 License
-
-Educational project - MIT License
-
----
-
-## 👨‍💻 Author
-
-Created as MVP HTTP/1.1 server demonstrating advanced networking and concurrency concepts in C.
