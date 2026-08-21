@@ -189,6 +189,12 @@ Content-Type: text/plain
 Content-Length: 13
 
 Hello Server!
+```
+
+**Response:**
+```json
+{"echo":"Hello Server!"}
+```
 
 ---
 
@@ -203,7 +209,7 @@ Main Thread
     └── Worker Pool (10 threads)
         ├── Thread 1: Handle requests
         ├── Thread 2: Handle requests
-        ├── ...
+        ├── …
         └── Thread 10: Handle requests
 ```
 
@@ -213,7 +219,7 @@ Thread Pool:
 ├── queue_mutex       → Protects task queue (FIFO)
 ├── task_available    → Semaphore (signals when task ready)
 ├── task_complete     → Semaphore (signals when task done)
-└── rb_mutex          → Round-robin counter protection
+└── rb_mutex          → Round‑robin counter protection
 
 Statistics:
 └── stats_mutex       → Protects connection/request counters
@@ -238,43 +244,41 @@ Statistics:
 
 ### HTTP Parser (RFC 7230-7235)
 - **Request Line Parsing**: Method, URL, HTTP version
-- **Header Parsing**: Key-value pairs with CRLF delimiters
+- **Header Parsing**: Key‑value pairs with CRLF delimiters
 - **Body Parsing**: Handles POST data
 - **Error Handling**: Invalid requests return 400 Bad Request
 
 ### Thread Pool
-- **Fixed-size worker threads**: Prevents resource exhaustion
+- **Fixed‑size worker threads**: Prevents resource exhaustion
 - **Bounded task queue**: FIFO processing with capacity limit
-- **Round-robin distribution**: Even load across workers
+- **Round‑robin distribution**: Even load across workers
 - **Graceful shutdown**: Proper cleanup on termination
 
 ### Synchronization
 - **Mutex locks**: Protect shared state (queue, statistics)
 - **Semaphores**: Event signaling between threads
 - **Atomic operations**: For counter updates
-- **No deadlocks**: Single-lock pattern for queues
+- **No deadlocks**: Single‑lock pattern for queues
 
 ### Performance Optimizations
-- ✅ Thread pool prevents thread creation overhead
-- ✅ Connection timeout (5 sec) prevents hanging clients
-- ✅ Keep-alive support for connection reuse
-- ✅ Round-robin balancing for fair distribution
+- ✅ Thread pool prevents thread‑creation overhead
+- ✅ Connection timeout (5 s) prevents hanging clients
+- ✅ Keep‑alive support for connection reuse
+- ✅ Round‑robin balancing for fair distribution
 - ✅ Minimal context switching with bounded queue
 
 ---
 
 ## 📊 Performance Metrics
 
-Typical performance on modern hardware:
-
-| Metric | Value |
-|--------|-------|
+| Metric                     | Value |
+|----------------------------|-------|
 | Max Concurrent Connections | 100+ |
-| Worker Threads | 10 |
-| Avg Response Time | 1-2ms |
-| Throughput (simple requests) | 1000+ req/sec |
-| Latency Reduction (vs serial) | ~30% |
-| Throughput Improvement (vs serial) | ~2x |
+| Worker Threads             | 10 |
+| Avg Response Time          | 1‑2 ms |
+| Throughput (simple requests) | 1000+ req/sec |
+| Latency Reduction (vs serial) | ~30 % |
+| Throughput Improvement (vs serial) | ~2 x |
 
 ---
 
@@ -305,7 +309,7 @@ ps aux | grep http_server
 
 ### Monitor Connections
 ```bash
-# Watch real-time connections
+# Watch real‑time connections
 watch -n 1 'netstat -an | grep 8080 | wc -l'
 ```
 
@@ -327,7 +331,7 @@ Active Threads: 2
 - ✅ **Concurrent handling**: 100+ simultaneous connections
 - ✅ **Thread safety**: Zero race conditions with proper mutex/semaphore usage
 - ✅ **HTTP compliance**: RFC 7230-7235 compliant request parsing
-- ✅ **Load balancing**: Round-robin distribution across workers
+- ✅ **Load balancing**: Round‑robin distribution across workers
 - ✅ **Error handling**: Proper HTTP error responses (400, 404, 500)
 - ✅ **Graceful shutdown**: Handles SIGINT properly
 - ✅ **Memory safety**: No memory leaks or buffer overflows
@@ -336,9 +340,9 @@ Active Threads: 2
 
 ## 📚 Learning Resources Used
 
-- **TCP/IP Networking**: Stevens & Fenner "UNIX Network Programming"
-- **HTTP/1.1**: RFC 7230-7235 (HTTP Semantics and Content)
-- **POSIX Threads**: IEEE 1003.1c Standard
+- **TCP/IP Networking**: Stevens & Fenner *UNIX Network Programming*
+- **HTTP/1.1**: RFC 7230‑7235 (HTTP Semantics and Content)
+- **POSIX Threads**: IEEE 1003.1c Standard
 - **Thread Synchronization**: Mutexes, Semaphores best practices
 
 ---
@@ -368,40 +372,12 @@ Connect to SQLite/PostgreSQL in request handlers
 
 ---
 
-## 🚀 Performance Testing
+## 📄 License
 
-### Load Test (100 concurrent requests)
-```bash
-# Use Apache Bench
-ab -n 1000 -c 100 http://localhost:8080/
-
-# Or custom script
-for i in {1..100}; do
-  curl http://localhost:8080/api/health &
-done
-wait
-```
-
-### Latency Analysis
-```bash
-time ./http_client -m GET -p /api/health
-```
+Educational project – MIT License
 
 ---
 
-## 📝 Code Statistics
+## 👨‍💻 Author
 
-- **Total Lines**: ~1000
-- **HTTP Parser**: 200 lines (RFC 7230-7235 compliant)
-- **Thread Pool**: 250 lines (mutex + semaphore synchronization)
-- **Server**: 300 lines (async request handling)
-- **Comments**: 30% documentation ratio
-
----
-
-## 🎓 Concepts Demonstrated
-
-### Networking
-- Socket API (AF_INET, SOCK_STREAM)
-- TCP connection lifecycle (listen, accept, send, recv)
-- HTTP protocol parsing and response generation
+Created as MVP HTTP/1.1 server demonstrating advanced networking and concurrency concepts in C.
