@@ -361,13 +361,3 @@ else if (strcmp(request->url, "/custom") == 0) {
 Add OpenSSL:
 ```bash
 brew install openssl
-# Add to Makefile: LDFLAGS += -lssl -lcrypto
-```
-
-### Add Logging
-Create `logger.h` and `logger.c` for structured logging
-
-### Database Integration
-Connect to SQLite/PostgreSQL in request handlers
-
----
