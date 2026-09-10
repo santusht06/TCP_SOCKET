@@ -16,21 +16,21 @@ This is a **concurrent HTTP/1.1 server** implementing:
 
 ### Networking Fundamentals
 - ✅ TCP/IP socket programming with IPv4
-- ✅ Non-blocking and timeout-based socket I/O
+- ✅ Non-blocking and timeout‑based socket I/O
 - ✅ HTTP/1.1 protocol implementation (RFC 7230-7235)
 - ✅ Request parsing (method, URL, headers, body)
 - ✅ Response generation with proper status codes
 
 ### Concurrency & Synchronization
-- ✅ **POSIX Threads**: 10-thread worker pool for concurrent request handling
-- ✅ **Mutex Locks**: Thread-safe queue and statistics access
+- ✅ **POSIX Threads**: 10‑thread worker pool for concurrent request handling
+- ✅ **Mutex Locks**: Thread‑safe queue and statistics access
 - ✅ **Semaphores**: Task signaling and completion notification
 - ✅ **Zero Race Conditions**: Proper synchronization of shared resources
-- ✅ **Round-Robin Load Balancing**: Even task distribution across threads
+- ✅ **Round‑Robin Load Balancing**: Even task distribution across threads
 
 ### Performance
-- ✅ **30% latency reduction** through thread pooling
-- ✅ **2x throughput improvement** via concurrent handling
+- ✅ **30 % latency reduction** through thread pooling
+- ✅ **2× throughput improvement** via concurrent handling
 - ✅ Support for **100+ simultaneous connections**
 - ✅ Task queue‑based architecture for scalability
 
@@ -58,7 +58,7 @@ http_webserver/
 ## 🛠 Requirements
 
 - **GCC** or Clang compiler with C99 support
-- **POSIX‑compliant OS**: Linux, macOS, or BSD
+- **POSIX‑compliant OS** (Linux, macOS, or BSD)
 - **libpthread** (POSIX threads library – usually included)
 - **make** for build automation
 
@@ -371,13 +371,3 @@ Create `logger.h` and `logger.c` for structured logging
 Connect to SQLite/PostgreSQL in request handlers
 
 ---
-
-## 📄 License
-
-Educational project – MIT License
-
----
-
-## 👨‍💻 Author
-
-Created as MVP HTTP/1.1 server demonstrating advanced networking and concurrency concepts in C.
