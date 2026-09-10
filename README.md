@@ -351,13 +351,3 @@ Active Threads: 2
 
 ### Add New Endpoints
 Edit `handle_client_request()` in `http_server.c`:
-```c
-else if (strcmp(request->url, "/custom") == 0) {
-    // Handle custom endpoint
-}
-```
-
-### Implement SSL/TLS
-Add OpenSSL:
-```bash
-brew install openssl
