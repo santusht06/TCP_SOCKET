@@ -342,12 +342,4 @@ Active Threads: 2
 
 - **TCP/IP Networking**: Stevens & Fenner *UNIX Network Programming*
 - **HTTP/1.1**: RFC 7230‑7235 (HTTP Semantics and Content)
-- **POSIX Threads**: IEEE 1003.1c Standard
-- **Thread Synchronization**: Mutexes, Semaphores best practices
-
----
-
-## 🤝 Extending the Server
-
-### Add New Endpoints
-Edit `handle_client_request()` in `http_server.c`:
+- **POSIX Threads**:
