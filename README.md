@@ -171,6 +171,8 @@ Returns an HTML page with server information and request details.
 <p>HTTP Version: 1.1</p>
 <p>Headers: 2</p>
 </body></html>
+```
+
 ### `GET /api/health`
 JSON health‑check endpoint.
 
@@ -256,8 +258,6 @@ Statistics:
 
 ### Synchronization
 - **Mutex locks**: Protect shared state (queue, statistics)
-- **Semaphores**: Event signaling between threads
-- **Atomic operations**: For counter updates
 - **No deadlocks**: Single‑lock pattern for queues
 
 ### Performance Optimizations
