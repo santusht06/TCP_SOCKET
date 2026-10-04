@@ -258,6 +258,8 @@ Statistics:
 
 ### Synchronization
 - **Mutex locks**: Protect shared state (queue, statistics)
+- **Semaphores**: Event signaling between threads
+- **Atomic operations**: For counter updates
 - **No deadlocks**: Single‑lock pattern for queues
 
 ### Performance Optimizations
