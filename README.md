@@ -84,6 +84,8 @@ To send a request with the bundled client:
 ./http_client -m GET -p /
 ```
 
+This sends a GET request to the root endpoint.
+
 ---
 
 ## 🚀 Building & Running
@@ -146,7 +148,7 @@ wait
 ### Load Test (100 concurrent requests)
 ```bash
 # Using Apache Bench
-ab -n 1000 -c 100 http://localhost:8080/
+ab -n 1000 -c 100 [http://localhost:8080/](http://localhost:8080/)
 ```
 
 ### Latency Analysis
@@ -169,8 +171,6 @@ Returns an HTML page with server information and request details.
 <p>HTTP Version: 1.1</p>
 <p>Headers: 2</p>
 </body></html>
-```
-
 ### `GET /api/health`
 JSON health‑check endpoint.
 
@@ -342,3 +342,4 @@ Active Threads: 2
 
 - **TCP/IP Networking**: Stevens & Fenner *UNIX Network Programming*
 - **HTTP/1.1**: RFC 7230‑7235 (HTTP Semantics and Content)
+- **POSIX Threads**:
