@@ -1,5 +1,7 @@
 # HTTP/1.1 Web Server MVP (C)
 
+![AI Maintained](https://img.shields.io/badge/readme-AI%20maintained-blue)
+
 **Production-grade HTTP/1.1 web server in C** demonstrating advanced networking, concurrency, and systems programming concepts.
 
 This is a **concurrent HTTP/1.1 server** implementing:
@@ -81,8 +83,6 @@ To send a request with the bundled client:
 ```bash
 ./http_client -m GET -p /
 ```
-
-This sends a GET request to the root endpoint.
 
 ---
 
@@ -342,4 +342,3 @@ Active Threads: 2
 
 - **TCP/IP Networking**: Stevens & Fenner *UNIX Network Programming*
 - **HTTP/1.1**: RFC 7230‑7235 (HTTP Semantics and Content)
-- **POSIX Threads**:
