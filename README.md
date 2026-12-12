@@ -1,5 +1,7 @@
 # HTTP/1.1 Web Server MVP (C)
 
+![AI Maintained](https://img.shields.io/badge/readme-AI%20maintained-blue)
+
 **Production-grade HTTP/1.1 web server in C** demonstrating advanced networking, concurrency, and systems programming concepts.
 
 This is a **concurrent HTTP/1.1 server** implementing:
@@ -169,8 +171,6 @@ Returns an HTML page with server information and request details.
 <p>HTTP Version: 1.1</p>
 <p>Headers: 2</p>
 </body></html>
-```
-
 ### `GET /api/health`
 JSON health‑check endpoint.
 
