@@ -171,6 +171,8 @@ Returns an HTML page with server information and request details.
 <p>HTTP Version: 1.1</p>
 <p>Headers: 2</p>
 </body></html>
+```
+
 ### `GET /api/health`
 JSON health‑check endpoint.
 
